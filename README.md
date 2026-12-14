@@ -10,15 +10,15 @@ The key design principle is **popularity first, geography second**. An attractio
 
 ### Application overview
 
-![CityScout AI application overview](./overall.png)
+![CityScout AI application overview](./ScreenShots/overall.png)
 
 ### Interactive attraction map
 
-![CityScout AI interactive map](./map.png)
+![CityScout AI interactive map](./ScreenShots/map.png)
 
 ### Research report
 
-![CityScout AI research report](./report.png)
+![CityScout AI research report](./ScreenShots/report.png)
 
 ## Features
 
@@ -358,25 +358,6 @@ An independent live lookup of five previously selected Pune attractions mapped f
 - Strict name matching can reject legitimate aliases and transliterations.
 - External provider availability, quota and data quality affect results.
 - Future improvements could include lightweight alias handling, better partial-result status and more live integration tests.
-
-## Interview revision: explain the project in 60 seconds
-
-CityScout AI is a tourism research agent that I built using Gemini, Tavily, Geoapify and a React frontend. The user enters a destination and the number of attractions they want. Gemini uses function calling to request a web search, and my Node.js backend executes Tavily and returns the evidence to the model. Gemini then selects and ranks attractions based on that evidence and requests their locations. The backend validates and retrieves coordinates from Geoapify. A final structured Gemini response supplies descriptions and citation IDs, which my report builder combines with the original coordinates and source URLs. The frontend displays the results on an interactive map along with a research report. I implemented the agent loop myself to understand how tool calling, state management and evidence-based responses work.
-
-### Quick interview questions
-
-| Question | Answer |
-| --- | --- |
-| Why is it an AI agent? | The model selects actions based on observations, within backend-enforced tools and limits. |
-| Does Gemini execute tools? | No. It requests tool calls; Node.js executes them. |
-| How does it remember search results? | The backend sends conversation history and tool responses in subsequent requests. |
-| Why use Maps? | To deduplicate sources and attractions and cache searches. JavaScript Map preserves insertion order. |
-| Why not ask Gemini for coordinates? | Provider data is more appropriate than model-generated guesses. |
-| Why use structured JSON? | Predictable fields make validation and frontend rendering easier. |
-| How are citations handled? | The model cites source IDs; the backend resolves those IDs to retrieved URLs. |
-| How many API calls? | In an ideal five-attraction session: three Gemini requests, one Tavily request and five uncached Geoapify requests. Additional searches, caches and retries change this. |
-| How do you prevent infinite loops? | A fixed iteration budget and a limit on unique web searches. |
-| What if geocoding fails? | Keep the attraction and its rank in the report, with null coordinates. |
 
 ## API documentation
 
