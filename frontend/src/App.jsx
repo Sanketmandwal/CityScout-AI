@@ -4,8 +4,7 @@ import DestinationSearch from "./components/DestinationSearch";
 import ResearchResults from "./components/ResearchResults";
 import { normalizeResult } from "./researchResult";
 
-const API_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_URL = (import.meta.env.VITE_API_URL?.trim() || "http://localhost:5000").replace(/\/+$/, "");
 
 export default function App() {
   const [query, setQuery] = useState("");
@@ -38,7 +37,9 @@ export default function App() {
       );
 
       const data = await response.json().catch(() => null);
-      if (!data) throw new Error("The backend returned an invalid research response.");
+      if (!data) {
+        throw new Error(`The research endpoint returned HTTP ${response.status} without a JSON response. Check the backend URL and service status.`);
+      }
 
       if (!response.ok || !data.success) {
         throw new Error(
